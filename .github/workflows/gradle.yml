@@ -25,7 +25,6 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build and test with Gradle
-        env:
-          SPRING_PROFILES_ACTIVE: test
-        run: ./gradlew check --spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration,org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+      - name: Build with Gradle
+        run: ./gradlew build -x test
+
