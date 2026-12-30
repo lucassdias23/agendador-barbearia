@@ -7,6 +7,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -17,6 +18,7 @@ import java.math.BigDecimal;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
 @Entity
 @Table(name = "servico")
 public class Servico {
@@ -28,10 +30,10 @@ public class Servico {
     private String nome;
 
     @Column(name = "duracao_minutos")
-    private Integer duracao;
+    private Integer duracaoMinutos;
 
     @Column(name = "preco_base")
-    private BigDecimal preco;
+    private BigDecimal precoBase;
 
     @Column(name = "ativo", nullable = false)
     private boolean ativo = true;
