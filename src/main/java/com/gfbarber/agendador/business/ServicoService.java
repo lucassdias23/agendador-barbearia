@@ -3,6 +3,7 @@ package com.gfbarber.agendador.business;
 import com.gfbarber.agendador.business.dto.ServicoRequestDTO;
 import com.gfbarber.agendador.business.dto.ServicoResponseDTO;
 import com.gfbarber.agendador.infrastructure.entity.Servico;
+import com.gfbarber.agendador.infrastructure.exceptions.ResourceNotFoundException;
 import com.gfbarber.agendador.infrastructure.repository.ServicoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -42,6 +43,11 @@ public class ServicoService {
                 .duracaoMinutos(servico.getDuracaoMinutos())
                 .precoBase(servico.getPrecoBase())
                 .build();
+    }
+
+    public ServicoResponseDTO buscarServicoPorId(Long id) {
+        Servico servico = servicoRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Serviço não encontrado com id: " + id));
+        return toResponseDTO(servico);
     }
 
 }
